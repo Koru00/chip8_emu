@@ -1,0 +1,11 @@
+name = "chip8_emu"
+description = "An emulator for CHIP-8"
+version = "0.1.0-dev"
+
+authors = ["Koru"]
+maintainers = ["Koru <example@example.com>"]
+licenses = "MIT"
+website = ""
+tags = []
+
+executables = ["chip8_emu"]
