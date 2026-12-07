@@ -51,7 +51,10 @@ package body Chip8.Display is
    end Draw_Sprite;
 
    procedure Render (Disp : in out Display_Type) is
-      Line_Buffer : String (1 .. 128);
+      Cols        : constant Natural := Natural (X_Coord'Last - X_Coord'First + 1);
+      Rows        : constant Natural := Natural (Y_Coord'Last - Y_Coord'First + 1);
+      Row_Chars   : constant Natural := Cols * 2 + 1;
+      Line_Buffer : String (1 .. Rows * Row_Chars);
       Last        : Natural;
    begin
       if not Disp.Needs_Redraw then
@@ -60,9 +63,8 @@ package body Chip8.Display is
       Ada.Text_IO.Put (Ada.Characters.Latin_1.ESC & "[H");
       Ada.Text_IO.Put (Ada.Characters.Latin_1.ESC & "[?25l");
 
+      Last := 0;
       for Y in Y_Coord loop
-         Last := 0;
-
          for X in X_Coord loop
             if Disp.Pixels (Y, X) then
                Line_Buffer (Last + 1 .. Last + 2) := "##";
@@ -72,9 +74,11 @@ package body Chip8.Display is
             Last := Last + 2;
          end loop;
 
-         Ada.Text_IO.Put_Line (Line_Buffer);
+         Line_Buffer (Last + 1) := Ada.Characters.Latin_1.LF;
+         Last := Last + 1;
       end loop;
 
+      Ada.Text_IO.Put (Line_Buffer (1 .. Last));
       Disp.Needs_Redraw := False;
    end Render;
 end Chip8.Display;

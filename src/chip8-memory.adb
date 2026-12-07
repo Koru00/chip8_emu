@@ -143,7 +143,7 @@ package body Chip8.Memory is
          end if;
    
          Byte'Read(Stream, Buffer_Byte);
-         Mem.RAM (Address (Current_Addr)) := Buffer_Byte;
+         Mem.RAM (Address (Current_Addr) + Program_Start_Address) := Buffer_Byte;
          Current_Addr := Current_Addr + 1;
       end loop;
 
