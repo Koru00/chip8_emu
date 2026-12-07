@@ -31,7 +31,7 @@ The project is structured into encapsulated packages under the `Chip8` hierarchy
 Clone the repository and build the optimized release binary:
 
 ```bash
-git clone [https://github.com/](https://github.com/)Koru00/chip8_emu.git
+git clone https://github.com/Koru00/chip8_emu.git
 cd chip8_emu
 alr build --release
 ```
